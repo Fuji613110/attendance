@@ -12,6 +12,8 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:attendance/config/about.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../utils/apps_color.dart';
+
 // bool _saving = false;
 
 final LoginBloc _loginBloc = LoginBloc();
@@ -73,17 +75,10 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> prosesLogin() async {
     if (usernameController.text != '' && passwordController.text != '') {
       String ip;
-      final dbHelper = DatabaseHelper.instance;
-      final allRows = await dbHelper.queryAllRows();
 
-      if (allRows.length != 0) {
-        allRows.forEach((row) => print(row));
-        ip = allRows[0]['ip_address'];
-      } else {
         ip = Endpoint.baseUrl;
-      }
 
-      // print('ip: ${ip}');
+      print('prosesLogin ip: ${ip}');
 
       // var firebaseAppToken = await AwesomeNotificationsFcm().requestFirebaseAppToken();
       // print('login token: $firebaseAppToken');
@@ -97,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
           fcmToken: '',
           apiToken: apiToken));
     } else {
-      ToastUtils.show("Please Input All Fields");
+      ToastUtils.show("Input Username Dan Password");
     }
   }
 
@@ -304,54 +299,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _username(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(8.0),
-      child: TextFormField(
-        controller: usernameController,
-        validator: (value) => "Username harus diisi",
-        onSaved: (value) {
-          username = value!;
-        },
-        key: Key('username'),
-        decoration: InputDecoration(
-            hintText: 'username',
-            labelText: 'username',
-            labelStyle: TextStyle(color: Colors.red[900]),
-            enabledBorder:
-            UnderlineInputBorder(borderSide: BorderSide(color: Colors.red)),
-            focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.red))),
-        style: TextStyle(
-          fontSize: 20.0,
-          color: Colors.black,
-        ),
-      ),
-    );
-  }
-
-  Widget _password(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(8.0),
-      child: TextFormField(
-          controller: passwordController,
-          onSaved: (value) {
-            password = value!;
-          },
-          key: Key('password'),
-          decoration: InputDecoration(
-              hintText: 'password',
-              labelText: 'password',
-              labelStyle: TextStyle(color: Colors.red[900]),
-              enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.red)),
-              focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.red))),
-          style: TextStyle(fontSize: 20.0, color: Colors.black),
-          obscureText: true),
-    );
-  }
-
   Widget _buttonLogin(BuildContext context) {
     return BlocListener<LoginBloc, LoginState>(
       bloc: _loginBloc,
@@ -418,7 +365,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Ink(
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFF9800), Color(0xFFF57C00)],
+                      colors: [AppColors.background, AppColors.background],
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     ),

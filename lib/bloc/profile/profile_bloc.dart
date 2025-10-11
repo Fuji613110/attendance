@@ -18,6 +18,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     try {
       final profile = await apiServices.profil(
           event.ip, event.userID, event.date, event.apiToken);
+
+
+      print('SG: _onGetProfile clock_in_latitude ${profile['clock_in_latitude']}');
+      print('SG: _onGetProfile clock_in_longitude ${profile['clock_in_longitude']}');
+
+
       // print('user_id: ' + profile['user_id'].toString());
       // print('nama: ' + profile['nama'].toString());
       // print('id_shift: ' + profile['id_shift'].toString());
@@ -62,6 +68,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         message: profile['message'],
         quizStatus: profile['quiz_status'],
         quizRequired: profile['quiz_required'],
+
+        clockinlatitude: profile['clock_in_latitude'],
+        clockinlongitude: profile['clock_in_longitude'],
+        clockoutlatitude: profile['clock_out_latitude'],
+        clockoutlongitude: profile['clock_out_longitude'],
+
         fcmToken: profile['fcm_token'],
         responseTime: profile['response_time'],
       ));

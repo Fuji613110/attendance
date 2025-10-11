@@ -15,6 +15,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   Future<void> _checkAuth(CheckAuth event, Emitter<LoginState> emit) async {
     ApiServices apiServices = ApiServices();
     emit(state.copyWith(status: LoginStatus.loading));
+
+    print("SG: Login BLOC _checkAuth ${event.username} ${event.ip}");
+
     try {
       final response = await apiServices.login(
           event.ip, event.username, event.password, event.fcmToken, event.apiToken);

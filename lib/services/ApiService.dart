@@ -74,23 +74,31 @@ class ApiServices {
 
   Future<dynamic> login(ip, username, password, fcmToken, apiToken) async {
     String url = ip + '/login';
+    // String url = 'http://192.168.10.125/absensi2/api/Login';
     var postData = {
       'username': username,
       'password': password,
       'fcmToken': fcmToken,
     };
-    // try {
+    print("SG: ApiServices login ${username} ${password}");
+    print("SG: ApiServices fcmToken ${fcmToken}");
+
+    print("SG: ApiServices url ${url}");
+
+    try {
     var response = await dio.post(url, data: postData, cancelToken: apiToken);
-    // print(response.data['status']);
+
+    print("SG: ApiServices response ${response}");
+
     if (response.data['status'] == true) {
       return response.data['data'];
     } else {
-      throw "Username or password is not valid";
+      throw "Username or password is not valids";
     }
-    // } catch (e) {
-    //   print("catch error login => " + response.data['message']);
-    //   throw e.toString();
-    // }
+    } catch (e) {
+      print("SG: ApiServices catch error login => " + response.data['message']);
+      throw e.toString();
+    }
   }
 
   Future<dynamic> profil(ip, userID, date, apiToken) async {
@@ -100,6 +108,8 @@ class ApiServices {
       // dio.options.connectTimeout = 30000; //10s
       // dio.options.receiveTimeout = 5000;
       response = await dio.get(url, cancelToken: apiToken);
+
+      print('SG: APiservice profil ${response.data['data']}');
       if (response.data['status'] == true) {
         return response.data['data'];
       } else {
@@ -209,7 +219,6 @@ class ApiServices {
   }
   // QUESTION
 
-  // TRUSMIVERSE
   Future<dynamic> trusmiverseLogin(username, password, apiToken) async {
     print("SG Info: ApiService trusmiverseLogin username: ${username}");
     print("SG Info: ApiService trusmiverseLogin password: ${password}");

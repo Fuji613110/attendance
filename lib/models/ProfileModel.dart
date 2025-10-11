@@ -25,6 +25,11 @@ class ProfileModel {
     this.clockOut = '',
     this.shiftOut = '',
     this.totalWork = '',
+    this.clockinlatitude = '',
+    this.clockinlongitude = '',
+    this.clockoutlatitude = '',
+    this.clockoutlongitude = '',
+
   });
 
   String userId;
@@ -40,6 +45,10 @@ class ProfileModel {
   String clockOut;
   String shiftOut;
   String totalWork;
+  String clockinlatitude;
+  String clockinlongitude;
+  String clockoutlatitude;
+  String clockoutlongitude;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
     userId: json["user_id"],
@@ -55,6 +64,11 @@ class ProfileModel {
     clockOut: json["clock_out"],
     shiftOut: json["shift_out"],
     totalWork: json["total_work"],
+
+    clockinlatitude: json["clock_in_latitude"],
+    clockinlongitude: json["clock_in_longitude"],
+    clockoutlatitude: json["clock_out_latitude"],
+    clockoutlongitude: json["clock_out_longitude"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -71,5 +85,11 @@ class ProfileModel {
     "clock_out": clockOut,
     "shift_out": shiftOut,
     "total_work": totalWork,
+
+    "clock_in_latitude": clockinlatitude,
+    "clock_in_longitude": clockinlongitude,
+    "clock_out_latitude": clockoutlatitude,
+    "clock_out_longitude": clockoutlongitude,
+
   };
 }

@@ -26,6 +26,12 @@ class ProfileState extends Equatable {
   final String message;
   final String quizStatus;
   final String quizRequired;
+
+  final String clockinlatitude;
+  final String clockinlongitude;
+  final String clockoutlatitude;
+  final String clockoutlongitude;
+
   final String fcmToken;
   final int responseTime;
 
@@ -53,6 +59,12 @@ class ProfileState extends Equatable {
     this.message = '',
     this.quizStatus = '',
     this.quizRequired = '',
+
+    this.clockinlatitude = '',
+    this.clockinlongitude = '',
+    this.clockoutlatitude = '',
+    this.clockoutlongitude = '',
+
     this.fcmToken = '',
     this.responseTime = 10,
   });
@@ -81,6 +93,12 @@ class ProfileState extends Equatable {
     String? message,
     String? quizStatus,
     String? quizRequired,
+
+    String? clockinlatitude,
+    String? clockinlongitude,
+    String? clockoutlatitude,
+    String? clockoutlongitude,
+
     String? fcmToken,
     int? responseTime,
   }) {
@@ -108,6 +126,12 @@ class ProfileState extends Equatable {
       message: message ?? this.message,
       quizStatus: quizStatus ?? this.quizStatus,
       quizRequired: quizRequired ?? this.quizRequired,
+
+      clockinlatitude: clockinlatitude ?? this.clockinlatitude,
+      clockinlongitude: clockinlongitude ?? this.clockinlongitude,
+      clockoutlatitude: clockoutlatitude ?? this.clockoutlatitude,
+      clockoutlongitude: clockoutlongitude ?? this.clockoutlongitude,
+
       fcmToken: fcmToken ?? this.fcmToken,
       responseTime: responseTime ?? this.responseTime,
     );
@@ -138,6 +162,12 @@ class ProfileState extends Equatable {
     this.message,
     this.quizStatus,
     this.quizRequired,
+
+    this.clockinlatitude,
+    this.clockinlongitude,
+    this.clockoutlatitude,
+    this.clockoutlongitude,
+
     this.fcmToken,
     this.responseTime
   ];

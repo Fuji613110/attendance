@@ -61,6 +61,11 @@ dependencies:
   flutter_webview_pro: ^3.0.1+4
   face_camera: ^0.1.4
   simple_tooltip: ^1.2.0
+  flutter_launcher_icons: ^0.13.1
+  permission_handler: ^11.0.1
+  camera: ^0.11.2
+  geolocator: ^14.0.2
+  quickalert: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -92,7 +97,10 @@ flutter:
     - assets/background/
     - assets/logo/
     - assets/avatar/
-
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/logo/app_icon.png"
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

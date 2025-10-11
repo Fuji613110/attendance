@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,9 +13,30 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, '/login');
-    });
+    // Timer(const Duration(seconds: 3), () {
+    //   Navigator.pushReplacementNamed(context, '/login');
+    // });
+    getPref();
+  }
+
+  void getPref() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString('userID') == null) {
+      Future.delayed(const Duration(seconds: 1), () {
+        Navigator.pushNamedAndRemoveUntil(
+            context, "/login", (Route<dynamic> routes) => false);
+      });
+    } else {
+      Future.delayed(const Duration(seconds: 1), () {
+        Navigator.pushNamedAndRemoveUntil(
+            context, "/navigation", (Route<dynamic> routes) => false);
+      });
+    }
+    // precacheImage(AssetImage('assets/background.png'), context);
+    // precacheImage(AssetImage('assets/logo_png_ontime.png'), context);
+    // });
+
   }
 
   @override
@@ -33,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             // Logo di tengah
             Image.asset(
-              'assets/logo/logo-light.svg', // pastikan file logo ada di assets
+              'assets/logo/app_icon.png', // pastikan file logo ada di assets
               height: 120,
               width: 120,
             ),

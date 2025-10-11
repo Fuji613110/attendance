@@ -65,7 +65,11 @@ class ProfileController{
             clockIn: '${DateTime.now()}',
             imageFile: imageFile!,
             idShift: idShift,
-            shift: shift);
+            shift: shift,
+            latitude: '',
+            longitude: ''
+
+        );
       } else {
         // prosesCheckout(userID, '${DateTime.now()}', imageFile!, idShift, shift);
         ProfileController().prosesCheckout(
@@ -73,7 +77,10 @@ class ProfileController{
             clockOut: '${DateTime.now()}',
             imageFile: imageFile!,
             idShift: idShift,
-            shift: shift);
+            shift: shift,
+            latitude: '',
+            longitude: ''
+        );
       }
     }
 
@@ -82,9 +89,22 @@ class ProfileController{
 
   }
 
-  Future<dynamic> prosesCheckin({required String usrId, required String clockIn, required File imageFile, required String idShift, required String shift, profileBloc, apiToken}) async {
+  Future<dynamic> prosesCheckin({required String usrId, required String clockIn,
+    required File imageFile, required String idShift, required String shift,
+    required String latitude, required String longitude,
+    profileBloc,
+    apiToken}) async {
     var uri = Uri.parse(Endpoint.checkin);
-    // print('Endpoint.checkin => ' + Endpoint.checkin);
+
+    print('SG: profilecontroller call');
+    print('SG: profilecontroller usrId: ${usrId}');
+    print('SG: profilecontroller clockIn: ${clockIn}');
+    print('SG: profilecontroller idShift: ${idShift}');
+    print('SG: profilecontroller shift: ${shift}');
+    print('SG: profilecontroller latitude: ${latitude}');
+    print('SG: profilecontroller longitude: ${longitude}');
+    print('SG: profilecontroller Endpoint.checkin: ${Endpoint.checkin}');
+
     var request = new http.MultipartRequest("POST", uri);
     var multiPartFile = new http.MultipartFile.fromBytes(
       "foto",
@@ -97,6 +117,9 @@ class ProfileController{
     request.fields['clock_in'] = clockIn;
     request.fields['id_shift'] = idShift;
     request.fields['shift'] = shift;
+    request.fields['latitude'] = latitude;
+    request.fields['longitude'] = longitude;
+
 
     var response = await request.send();
 
@@ -106,10 +129,16 @@ class ProfileController{
     //   showErrorDialog(context, 'checkin');
     // }
 
+    print('SG: profilecontroller response stream.bytesToString: ${response.stream.bytesToString()}');
+    print('SG: profilecontroller response request: ${response.request}');
+    print('SG: profilecontroller statusCode statusCode: ${response.statusCode}');
+
     return response.statusCode;
   }
 
-  Future<dynamic> prosesCheckout({required String usrId, required String clockOut, required File imageFile, required String idShift, required String shift, profileBloc, apiToken}) async {
+  Future<dynamic> prosesCheckout({required String usrId, required String clockOut, required File imageFile, required String idShift, required String shift,
+    required String latitude, required String longitude,
+    profileBloc, apiToken}) async {
     // showProgressDialog(context);
 
     var uri = Uri.parse(Endpoint.checkout);
@@ -126,8 +155,20 @@ class ProfileController{
     request.fields['clock_out'] = clockOut;
     request.fields['id_shift'] = idShift;
     request.fields['shift'] = shift;
+    request.fields['latitude'] = latitude;
+    request.fields['longitude'] = longitude;
+
+    print('SG: profilecontroller call');
+    print('SG: profilecontrollers usrId: ${usrId}');
+    print('SG: profilecontrollers idShift: ${idShift}');
+    print('SG: profilecontrollers shift: ${shift}');
+    print('SG: profilecontrollers latitude: ${latitude}');
+    print('SG: profilecontrollers longitude: ${longitude}');
+    print('SG: profilecontrollers Endpoint.checkout: ${Endpoint.checkin}');
 
     var response = await request.send();
+
+
 
     // if (response.statusCode == 200) {
     //   // hide pop up
